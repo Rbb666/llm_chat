@@ -121,6 +121,7 @@ static rt_err_t load_config_from_memory(void)
 static void cgi_get_config_handler(struct webnet_session *session)
 {
     const char *mimetype = "application/json";
+    const char *error_resp = "{\"success\":false,\"error\":\"Failed to get configuration\"}";
     cJSON *res_json = RT_NULL;
     char *res_str = RT_NULL;
 
@@ -160,7 +161,6 @@ static void cgi_get_config_handler(struct webnet_session *session)
     return;
 
 error:
-    const char *error_resp = "{\"success\":false,\"error\":\"Failed to get configuration\"}";
     session->request->result_code = 500;
     webnet_session_set_header(session, mimetype, 500, "Internal Server Error", strlen(error_resp));
     webnet_session_write(session, (const rt_uint8_t *)error_resp, strlen(error_resp));
